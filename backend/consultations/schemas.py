@@ -1,7 +1,7 @@
 from drf_yasg import openapi
 from drf_yasg.utils import swagger_auto_schema
 
-from .serializers import PatientSerializer
+from .serializers import PatientSerializer, ConsultationSerializer
 
 
 # ── Reusable response schemas ────────────
@@ -100,3 +100,55 @@ patient_detail_delete = swagger_auto_schema(
     responses={204: 'No content', 404: _404},
     tags=['Patients'],
 )
+
+
+# ── Consultation decorators ───────────────────
+
+consultation_list_get = swagger_auto_schema(
+    method='get',
+    operation_summary='List consultations',
+    operation_description='Returns a paginated list of consultations. Filter by patient ID or search results.',
+    manual_parameters=[_patient_filter_param, _search_param, _page_param],
+    responses={200: ConsultationSerializer(many=True), 400: _400},
+    tags=['Consultations'],
+)
+
+consultation_list_post = swagger_auto_schema(
+    method='post',
+    operation_summary='Create a consultation',
+    operation_description='Create a new consultation linked to an existing patient.',
+    request_body=ConsultationSerializer,
+    responses={201: ConsultationSerializer, 400: _400},
+    tags=['Consultations'],
+)
+
+consultation_detail_get = swagger_auto_schema(
+    method='get',
+    operation_summary='Retrieve a consultation',
+    responses={200: ConsultationSerializer, 404: _404},
+    tags=['Consultations'],
+)
+
+consultation_detail_put = swagger_auto_schema(
+    method='put',
+    operation_summary='Full update a consultation',
+    request_body=ConsultationSerializer,
+    responses={200: ConsultationSerializer, 400: _400, 404: _404},
+    tags=['Consultations'],
+)
+
+consultation_detail_patch = swagger_auto_schema(
+    method='patch',
+    operation_summary='Partial update a consultation',
+    request_body=ConsultationSerializer,
+    responses={200: ConsultationSerializer, 400: _400, 404: _404},
+    tags=['Consultations'],
+)
+
+consultation_detail_delete = swagger_auto_schema(
+    method='delete',
+    operation_summary='Delete a consultation',
+    responses={204: 'No content', 404: _404},
+    tags=['Consultations'],
+)
+

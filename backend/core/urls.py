@@ -21,6 +21,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/v1/', include([
         path('check/', avalablity_check, name='availability-check'),
+        path('', include('consultations.urls')),
     ])),
     # Swagger / Redoc docs
     path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),

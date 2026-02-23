@@ -4,12 +4,13 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
 
+from .ai_service import generate_ai_summary
 from .models import Patient, Consultation
 from .serializers import PatientSerializer, ConsultationSerializer
 from .utils import paginate
 from . import schemas
 
-
+# -------- Patient Views --------------
 @schemas.patient_list_get
 @schemas.patient_list_post
 @api_view(['GET', 'POST'])
@@ -56,7 +57,7 @@ def patient_detail(request, pk):
     return Response(status=status.HTTP_204_NO_CONTENT)
 
 
-# ── Consultation Views ────────────────────────────────────────────────────────
+# ---------- Consultation Views -----------
 
 @schemas.consultation_list_get
 @schemas.consultation_list_post
@@ -115,4 +116,27 @@ def consultation_detail(request, pk):
 
     consultation.delete()
     return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+@schemas.consultation_generate_summary_schema
+@api_view(['POST'])
+def consultation_generate_summary(request, pk):
+
+    try:
+        consultation = Consultation.objects.select_related('patient').get(pk=pk)
+    except Consultation.DoesNotExist:
+        return Response({'detail': 'Consultation not found.'}, status=status.HTTP_404_NOT_FOUND)
+
+    try:
+        summary = generate_ai_summary(
+            symptoms=consultation.symptoms,
+            diagnosis=consultation.diagnosis,
+        )
+        consultation.ai_summary = summary
+        consultation.save(update_fields=['ai_summary'])
+        serializer = ConsultationSerializer(consultation)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+    except Exception as exc:
+        print(f"AI summary generation failed: {exc}")
+        return Response({"detail": "AI summary generation failed."}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 

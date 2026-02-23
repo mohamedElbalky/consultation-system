@@ -4,7 +4,7 @@ from drf_yasg.utils import swagger_auto_schema
 from .serializers import PatientSerializer, ConsultationSerializer
 
 
-# ── Reusable response schemas ────────────
+# ------------ Reusable response schemas ------------
 
 _404 = openapi.Response('Not found', schema=openapi.Schema(
     type=openapi.TYPE_OBJECT,
@@ -27,7 +27,7 @@ _500 = openapi.Response('AI service error', schema=openapi.Schema(
     },
 ))
 
-# ── Reusable query parameters ──────────────
+# --------------- Reusable query parameters -----------------
 
 _search_param = openapi.Parameter(
     'search', openapi.IN_QUERY,
@@ -51,7 +51,7 @@ _patient_filter_param = openapi.Parameter(
 )
 
 
-# ── Patient decorators ───────────────────
+# ----------------- Patient decorators -------------
 
 patient_list_get = swagger_auto_schema(
     method='get',
@@ -102,7 +102,7 @@ patient_detail_delete = swagger_auto_schema(
 )
 
 
-# ── Consultation decorators ───────────────────
+# ---------------- Consultation decorators -------------------
 
 consultation_list_get = swagger_auto_schema(
     method='get',
@@ -150,5 +150,15 @@ consultation_detail_delete = swagger_auto_schema(
     operation_summary='Delete a consultation',
     responses={204: 'No content', 404: _404},
     tags=['Consultations'],
+)
+
+consultation_generate_summary_schema = swagger_auto_schema(
+    method='post',
+    operation_description="Generate an AI-powered summary for this consultation.",
+    responses={
+        200: ConsultationSerializer,
+        404: _404,
+        500: _500,
+    },
 )
 

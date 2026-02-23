@@ -141,3 +141,11 @@ CORS_ALLOWED_ORIGINS = os.environ.get(
     'http://localhost:3000,http://127.0.0.1:3000,http://localhost:5500,http://127.0.0.1:5500'
 ).split(',')
 CORS_ALLOW_ALL_ORIGINS = DEBUG  # Allow all in dev
+
+
+# Gemini API Configuration
+GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', '')
+GEMINI_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3-flash-preview')
+
+# Silence drf_yasg DeprecationWarning for Swagger renderers
+SWAGGER_USE_COMPAT_RENDERERS = False

@@ -11,6 +11,7 @@ A full-stack mini Consultation Management System built with **Django REST Framew
 - **AI Summaries** — Generate structured AI-powered summaries per consultation (Gemini)
 - **Filtering** — Filter consultations by patient
 - **Pagination** — All list endpoints paginated
+- **Databse** - Using Posgres database
 - **API Docs** — Swagger UI at `/swagger/` and ReDoc at `/redoc/`
 - **Unit Tests** — pytest suite covering models, views, and serializers
 - **Docker** — Full Docker Compose setup
@@ -88,6 +89,10 @@ docker compose --env-file ./backend/.env up --build
 ### Backend
 
 **Requirements:** Python 3.10+
+
+- Add Postgres database
+
+- Setup project
 
 ```bash
 cd backend
